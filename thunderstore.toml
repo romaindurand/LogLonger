@@ -1,0 +1,10 @@
+[package]
+namespace = "romaindurand"
+name = "LogLonger"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["valheim"]
+
+[publish.categories]
+valheim = ["mods", "tweaks", "client-side"]

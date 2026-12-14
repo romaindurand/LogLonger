@@ -1,0 +1,7 @@
+{
+  "name": "LogLonger",
+  "version_number": "1.1.0",
+  "website_url": "",
+  "description": "Stacks HUD notifications in a vertical feed and combines repeated pickups of the same item into one total. Notifications stay visible for 4 seconds by default, with a configurable duration.",
+  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
+}
