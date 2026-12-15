@@ -13,7 +13,7 @@ namespace LogLonger;
 public sealed class Plugin : BaseUnityPlugin
 {
     public const string Guid = "fr.romaindurand.loglonger";
-    public const string Version = "1.1.0";
+    public const string Version = "1.1.1";
 
     private static Plugin instance;
     private readonly ConditionalWeakTable<object, string> pickupKeys = new ConditionalWeakTable<object, string>();

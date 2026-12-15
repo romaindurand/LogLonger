@@ -51,9 +51,19 @@ with icon.open("rb") as image:
     if image.read(len(png_header)) != png_header:
         sys.exit("icon.png must be a 256 x 256 PNG.")
 
-readme = Path("README.md")
-if not readme.read_text(encoding="utf-8").strip():
+readme = Path("README.md").read_text(encoding="utf-8")
+if not readme.strip():
     sys.exit("README.md must contain text.")
+screenshot_links = re.compile(r"(!\[[^\]\n]*\]\()(docs/screenshots/[\w.-]+)(\))")
+for match in screenshot_links.finditer(readme):
+    screenshot = Path(match[2])
+    if not screenshot.is_file():
+        sys.exit(f"README screenshot is missing: {screenshot}")
+raw_images = "https://raw.githubusercontent.com/romaindurand/LogLonger/main/"
+packaged_readme = screenshot_links.sub(
+    lambda match: f"{match[1]}{raw_images}{match[2]}{match[3]}", readme
+)
+
 changelog = Path("CHANGELOG.md")
 if changelog.is_file():
     changelog.read_text(encoding="utf-8")
@@ -68,7 +78,7 @@ with TemporaryDirectory(dir=dist) as temporary:
     package = Path(temporary) / output.name
     with ZipFile(package, "w", ZIP_DEFLATED) as archive:
         archive.write(manifest_file, "manifest.json")
-        archive.write(readme, "README.md")
+        archive.writestr("README.md", packaged_readme)
         archive.write(icon, "icon.png")
         archive.write(dll, f"plugins/{dll.name}")
         for screenshot in sorted(Path("docs/screenshots").glob("*")):
